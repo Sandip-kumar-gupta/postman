@@ -1,0 +1,526 @@
+{
+	"info": {
+		"_postman_id": "bf40a92b-b7c2-41d4-91e8-737caa64b0ee",
+		"name": "New Collection",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "44506935",
+		"_collection_link": "https://raj-4197992.postman.co/workspace/raj's-Workspace~78dc515f-d4b0-4213-89ff-dad6bb2d279c/collection/44506935-bf40a92b-b7c2-41d4-91e8-737caa64b0ee?action=share&source=collection_link&creator=44506935"
+	},
+	"item": [
+		{
+			"name": "BAJAJ API",
+			"event": [
+				{
+					"listen": "prerequest",
+					"script": {
+						"exec": [
+							"const ts = Date.now();\r",
+							"const uniqueEmail = `test_${ts}@example.com`;\r",
+							"const uniquePhone = Number('9' + ts.toString().slice(-9));\r",
+							"\r",
+							"pm.collectionVariables.set('uniqueEmail', uniqueEmail);\r",
+							"pm.collectionVariables.set('uniquePhone', uniquePhone);"
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				},
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Response status code is 200\", function () {\r",
+							"    pm.expect(pm.response.code).to.equal(200);\r",
+							"});\r",
+							"\r",
+							"\r",
+							"pm.test(\"Response has the required fields\", function () {\r",
+							"    const responseData = pm.response.json();\r",
+							"    \r",
+							"    pm.expect(responseData).to.be.an('object');\r",
+							"    pm.expect(responseData).to.have.all.keys('userId', 'firstName', 'lastName', 'phoneNumber', 'rollNumber', 'emailId', 'createdAt', 'updatedAt', 'is_success', 'message');\r",
+							"});\r",
+							"\r",
+							"\r",
+							"pm.test(\"EmailId should be in a valid format\", function () {\r",
+							"    const responseData = pm.response.json();\r",
+							"    \r",
+							"    pm.expect(responseData).to.have.property('emailId');\r",
+							"    pm.expect(responseData.emailId).to.match(/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/, \"EmailId format is invalid\");\r",
+							"});\r",
+							"\r",
+							"\r",
+							"pm.test(\"The phoneNumber must be in a valid format\", function () {\r",
+							"    const responseData = pm.response.json();\r",
+							"    \r",
+							"    pm.expect(responseData).to.have.property('phoneNumber');\r",
+							"    pm.expect(responseData.phoneNumber).to.match(/^\\+?[1-9]\\d{1,14}$/, \"Phone number is not in a valid format\");\r",
+							"});\r",
+							"\r",
+							"\r",
+							"pm.test(\"Response time is less than 500ms\", function () {\r",
+							"    pm.expect(pm.response.responseTime).to.be.below(500);\r",
+							"});\r",
+							""
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "roll-number",
+						"value": "2224081",
+						"type": "text"
+					},
+					{
+						"key": "Content-Type",
+						"value": "application/json",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n  \"firstName\": \"Test\",\r\n  \"lastName\": \"API\",\r\n  \"phoneNumber\": {{uniquePhone}},\r\n  \"emailId\": \"{{uniqueEmail}}\"\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "https://createtestuser.in/automation-campus/disabled/create/user",
+					"protocol": "https",
+					"host": [
+						"createtestuser",
+						"in"
+					],
+					"path": [
+						"automation-campus",
+						"disabled",
+						"create",
+						"user"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Missing first name",
+			"event": [
+				{
+					"listen": "prerequest",
+					"script": {
+						"exec": [
+							"const ts = Date.now();\r",
+							"const uniqueEmail = `test_${ts}@example.com`;\r",
+							"const uniquePhone = Number('9' + ts.toString().slice(-9));\r",
+							"\r",
+							"pm.collectionVariables.set('uniqueEmail', uniqueEmail);\r",
+							"pm.collectionVariables.set('uniquePhone', uniquePhone);"
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				},
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Response status code is 200\", function () {\r",
+							"    pm.expect(pm.response.code).to.equal(200);\r",
+							"});\r",
+							"\r",
+							"\r",
+							"pm.test(\"Response has the required fields\", function () {\r",
+							"    const responseData = pm.response.json();\r",
+							"    \r",
+							"    pm.expect(responseData).to.be.an('object');\r",
+							"    pm.expect(responseData).to.have.all.keys('userId', 'firstName', 'lastName', 'phoneNumber', 'rollNumber', 'emailId', 'createdAt', 'updatedAt', 'is_success', 'message');\r",
+							"});\r",
+							"\r",
+							"\r",
+							"pm.test(\"EmailId should be in a valid format\", function () {\r",
+							"    const responseData = pm.response.json();\r",
+							"    \r",
+							"    pm.expect(responseData).to.have.property('emailId');\r",
+							"    pm.expect(responseData.emailId).to.match(/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/, \"EmailId format is invalid\");\r",
+							"});\r",
+							"\r",
+							"\r",
+							"pm.test(\"The phoneNumber must be in a valid format\", function () {\r",
+							"    const responseData = pm.response.json();\r",
+							"    \r",
+							"    pm.expect(responseData).to.have.property('phoneNumber');\r",
+							"    pm.expect(responseData.phoneNumber).to.match(/^\\+?[1-9]\\d{1,14}$/, \"Phone number is not in a valid format\");\r",
+							"});\r",
+							"\r",
+							"\r",
+							"pm.test(\"Response time is less than 500ms\", function () {\r",
+							"    pm.expect(pm.response.responseTime).to.be.below(500);\r",
+							"});\r",
+							""
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "roll-number",
+						"value": "2224081",
+						"type": "text"
+					},
+					{
+						"key": "Content-Type",
+						"value": "application/json",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n  \"firstName\": \"Test\",\r\n  \"lastName\": \"API\",\r\n  \"phoneNumber\": {{uniquePhone}},\r\n  \"emailId\": \"{{uniqueEmail}}\"\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "https://createtestuser.in/automation-campus/disabled/create/user",
+					"protocol": "https",
+					"host": [
+						"createtestuser",
+						"in"
+					],
+					"path": [
+						"automation-campus",
+						"disabled",
+						"create",
+						"user"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Dublicate email id",
+			"event": [
+				{
+					"listen": "prerequest",
+					"script": {
+						"exec": [
+							"const ts = Date.now();\r",
+							"const uniqueEmail = `test_${ts}@example.com`;\r",
+							"const uniquePhone = Number('9' + ts.toString().slice(-9));\r",
+							"\r",
+							"pm.collectionVariables.set('uniqueEmail', uniqueEmail);\r",
+							"pm.collectionVariables.set('uniquePhone', uniquePhone);"
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				},
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Response status code is 200\", function () {\r",
+							"    pm.expect(pm.response.code).to.equal(200);\r",
+							"});\r",
+							"\r",
+							"\r",
+							"pm.test(\"Response has the required fields\", function () {\r",
+							"    const responseData = pm.response.json();\r",
+							"    \r",
+							"    pm.expect(responseData).to.be.an('object');\r",
+							"    pm.expect(responseData).to.have.all.keys('userId', 'firstName', 'lastName', 'phoneNumber', 'rollNumber', 'emailId', 'createdAt', 'updatedAt', 'is_success', 'message');\r",
+							"});\r",
+							"\r",
+							"\r",
+							"pm.test(\"EmailId should be in a valid format\", function () {\r",
+							"    const responseData = pm.response.json();\r",
+							"    \r",
+							"    pm.expect(responseData).to.have.property('emailId');\r",
+							"    pm.expect(responseData.emailId).to.match(/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/, \"EmailId format is invalid\");\r",
+							"});\r",
+							"\r",
+							"\r",
+							"pm.test(\"The phoneNumber must be in a valid format\", function () {\r",
+							"    const responseData = pm.response.json();\r",
+							"    \r",
+							"    pm.expect(responseData).to.have.property('phoneNumber');\r",
+							"    pm.expect(responseData.phoneNumber).to.match(/^\\+?[1-9]\\d{1,14}$/, \"Phone number is not in a valid format\");\r",
+							"});\r",
+							"\r",
+							"\r",
+							"pm.test(\"Response time is less than 500ms\", function () {\r",
+							"    pm.expect(pm.response.responseTime).to.be.below(500);\r",
+							"});\r",
+							""
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "roll-number",
+						"value": "2224081",
+						"type": "text"
+					},
+					{
+						"key": "Content-Type",
+						"value": "application/json",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n  \"firstName\": \"Test\",\r\n  \"lastName\": \"API\",\r\n  \"phoneNumber\": {{uniquePhone}},\r\n  \"emailId\": \"{{uniqueEmail}}\"\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "https://createtestuser.in/automation-campus/disabled/create/user",
+					"protocol": "https",
+					"host": [
+						"createtestuser",
+						"in"
+					],
+					"path": [
+						"automation-campus",
+						"disabled",
+						"create",
+						"user"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Missing Roll Number",
+			"event": [
+				{
+					"listen": "prerequest",
+					"script": {
+						"exec": [
+							"const ts = Date.now();\r",
+							"const uniqueEmail = `test_${ts}@example.com`;\r",
+							"const uniquePhone = Number('9' + ts.toString().slice(-9));\r",
+							"\r",
+							"pm.collectionVariables.set('uniqueEmail', uniqueEmail);\r",
+							"pm.collectionVariables.set('uniquePhone', uniquePhone);"
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				},
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Response status code is 200\", function () {\r",
+							"    pm.expect(pm.response.code).to.equal(200);\r",
+							"});\r",
+							"\r",
+							"\r",
+							"pm.test(\"Response has the required fields\", function () {\r",
+							"    const responseData = pm.response.json();\r",
+							"    \r",
+							"    pm.expect(responseData).to.be.an('object');\r",
+							"    pm.expect(responseData).to.have.all.keys('userId', 'firstName', 'lastName', 'phoneNumber', 'rollNumber', 'emailId', 'createdAt', 'updatedAt', 'is_success', 'message');\r",
+							"});\r",
+							"\r",
+							"\r",
+							"pm.test(\"EmailId should be in a valid format\", function () {\r",
+							"    const responseData = pm.response.json();\r",
+							"    \r",
+							"    pm.expect(responseData).to.have.property('emailId');\r",
+							"    pm.expect(responseData.emailId).to.match(/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/, \"EmailId format is invalid\");\r",
+							"});\r",
+							"\r",
+							"\r",
+							"pm.test(\"The phoneNumber must be in a valid format\", function () {\r",
+							"    const responseData = pm.response.json();\r",
+							"    \r",
+							"    pm.expect(responseData).to.have.property('phoneNumber');\r",
+							"    pm.expect(responseData.phoneNumber).to.match(/^\\+?[1-9]\\d{1,14}$/, \"Phone number is not in a valid format\");\r",
+							"});\r",
+							"\r",
+							"\r",
+							"pm.test(\"Response time is less than 500ms\", function () {\r",
+							"    pm.expect(pm.response.responseTime).to.be.below(500);\r",
+							"});\r",
+							""
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "roll-number",
+						"value": "MITU22BTEC0060",
+						"type": "text"
+					},
+					{
+						"key": "Content-Type",
+						"value": "application/json",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n  \"firstName\": \"Test\",\r\n  \"lastName\": \"API\",\r\n  \"phoneNumber\": {{uniquePhone}},\r\n  \"emailId\": \"{{uniqueEmail}}\"\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "https://createtestuser.in/automation-campus/disabled/create/user",
+					"protocol": "https",
+					"host": [
+						"createtestuser",
+						"in"
+					],
+					"path": [
+						"automation-campus",
+						"disabled",
+						"create",
+						"user"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Duplicate phone number",
+			"event": [
+				{
+					"listen": "prerequest",
+					"script": {
+						"exec": [
+							"const ts = Date.now();\r",
+							"const uniqueEmail = `test_${ts}@example.com`;\r",
+							"const uniquePhone = Number('9' + ts.toString().slice(-9));\r",
+							"\r",
+							"pm.collectionVariables.set('uniqueEmail', uniqueEmail);\r",
+							"pm.collectionVariables.set('uniquePhone', uniquePhone);"
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				},
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Response status code is 200\", function () {\r",
+							"    pm.expect(pm.response.code).to.equal(200);\r",
+							"});\r",
+							"\r",
+							"\r",
+							"pm.test(\"Response has the required fields\", function () {\r",
+							"    const responseData = pm.response.json();\r",
+							"    \r",
+							"    pm.expect(responseData).to.be.an('object');\r",
+							"    pm.expect(responseData).to.have.all.keys('userId', 'firstName', 'lastName', 'phoneNumber', 'rollNumber', 'emailId', 'createdAt', 'updatedAt', 'is_success', 'message');\r",
+							"});\r",
+							"\r",
+							"\r",
+							"pm.test(\"EmailId should be in a valid format\", function () {\r",
+							"    const responseData = pm.response.json();\r",
+							"    \r",
+							"    pm.expect(responseData).to.have.property('emailId');\r",
+							"    pm.expect(responseData.emailId).to.match(/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/, \"EmailId format is invalid\");\r",
+							"});\r",
+							"\r",
+							"\r",
+							"pm.test(\"The phoneNumber must be in a valid format\", function () {\r",
+							"    const responseData = pm.response.json();\r",
+							"    \r",
+							"    pm.expect(responseData).to.have.property('phoneNumber');\r",
+							"    pm.expect(responseData.phoneNumber).to.match(/^\\+?[1-9]\\d{1,14}$/, \"Phone number is not in a valid format\");\r",
+							"});\r",
+							"\r",
+							"\r",
+							"pm.test(\"Response time is less than 500ms\", function () {\r",
+							"    pm.expect(pm.response.responseTime).to.be.below(500);\r",
+							"});\r",
+							""
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "roll-number",
+						"value": "MITU22BTEC0060",
+						"type": "text"
+					},
+					{
+						"key": "Content-Type",
+						"value": "application/json",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n  \"firstName\": \"Test\",\r\n  \"lastName\": \"API\",\r\n  \"phoneNumber\": {{uniquePhone}},\r\n  \"emailId\": \"{{uniqueEmail}}\"\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "https://createtestuser.in/automation-campus/disabled/create/user",
+					"protocol": "https",
+					"host": [
+						"createtestuser",
+						"in"
+					],
+					"path": [
+						"automation-campus",
+						"disabled",
+						"create",
+						"user"
+					]
+				}
+			},
+			"response": []
+		}
+	],
+	"variable": [
+		{
+			"key": "uniqueEmail",
+			"value": ""
+		},
+		{
+			"key": "uniquePhone",
+			"value": ""
+		}
+	]
+}
